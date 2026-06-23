@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ดรรชนี — CP352101 Data Science</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$']],
+    displayMath: [['$$', '$$']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- Hamburger -->
+<button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>📘 CP352101</h2>
+    <p>Data Science Textbook</p>
+    <p style="font-size:.7rem;color:var(--t3);margin-top:.15rem">อ.ธนพล ตั้งชูพงศ์</p>
+    <div class="theme-toggle" onclick="toggleTheme()">
+      <span class="theme-toggle-icon" id="themeIcon">🌙</span>
+      <span id="themeLabel">Dark Mode</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="index.html" class="nav-item nav-ch" style="margin-bottom:.5rem;border-bottom:1px solid var(--border2);padding-bottom:.6rem">
+      <span style="font-size:.9rem;width:22px;text-align:center">🏠</span> หน้าหลัก
+    </a>
+      <div class="nav-chapter" id="nav-ch1">
+        <a href="chapter_01.html" class="nav-item nav-ch" data-ch="1" onclick="toggleSections(this)"><span class="nav-num">1</span> Data Science คืออะไร?<span class="nav-arrow">›</span></a>
+        <div class="nav-sections" id="sections-ch1" style="display:none">
+          <a href="chapter_01.html#ch1-s1" class="nav-item nav-sec">Data Science ในโลกปัจจุบัน</a>
+          <a href="chapter_01.html#ch1-s2" class="nav-item nav-sec">ยุคของข้อมูล (The Data Era)</a>
+          <a href="chapter_01.html#ch1-s3" class="nav-item nav-sec">กระบวนการ Data Science (5 ขั้นตอน)</a>
+          <a href="chapter_01.html#ch1-s4" class="nav-item nav-sec">อาชีพและทักษะที่จำเป็น</a>
+          <a href="chapter_01.html#ch1-s5" class="nav-item nav-sec">เครื่องมือและระบบนิเวศ</a>
+          <a href="chapter_01.html#ch1-s6" class="nav-item nav-sec">สรุปท้ายบทที่ 1</a>
+          <a href="chapter_01.html#ch1-s7" class="nav-item nav-sec">เอกสารอ้างอิงประจำบทที่ 1</a>
+          <a href="chapter_01.html#ch1-s8" class="nav-item nav-sec">แบบฝึกหัดท้ายบทที่ 1</a>
+        </div>
+      </div>
+      <div class="nav-chapter" id="nav-ch2">
+        <a href="chapter_02.html" class="nav-item nav-ch" data-ch="2" onclick="toggleSections(this)"><span class="nav-num">2</span> การตั้งคำถามและกำหนดปัญหา<span class="nav-arrow">›</span></a>
+        <div class="nav-sections" id="sections-ch2" style="display:none">
+          <a href="chapter_02.html#ch2-s1" class="nav-item nav-sec">ศิลปะของการตั้งคำถาม</a>
+          <a href="chapter_02.html#ch2-s2" class="nav-item nav-sec">Problem Framing สำหรับ Data Science</a>
+          <a href="chapter_02.html#ch2-s3" class="nav-item nav-sec">ประเภทปัญหา Data Science</a>
+          <a href="chapter_02.html#ch2-s4" class="nav-item nav-sec">จาก Business Problem สู่ DS Project</a>
+          <a href="chapter_02.html#ch2-s5" class="nav-item nav-sec">สรุปท้ายบทที่ 2</a>
+          <a href="chapter_02.html#ch2-s6" class="nav-item nav-sec">เอกสารอ้างอิงประจำบทที่ 2</a>
+          <a href="chapter_02.html#ch2-s7" class="nav-item nav-sec">แบบฝึกหัดท้ายบทที่ 2</a>
+        </div>
+      </div>
+      <div class="nav-chapter" id="nav-ch3">
+        <a href="chapter_03.html" class="nav-item nav-ch" data-ch="3" onclick="toggleSections(this)"><span class="nav-num">3</span> Python สำหรับ Data Science<span class="nav-arrow">›</span></a>
+        <div class="nav-sections" id="sections-ch3" style="display:none">
+          <a href="chapter_03.html#ch3-s1" class="nav-item nav-sec">Functions และ Clean Code</a>
+          <a href="chapter_03.html#ch3-s2" class="nav-item nav-sec">โครงสร้างข้อมูลสำหรับ DS</a>
+          <a href="chapter_03.html#ch3-s3" class="nav-item nav-sec">Libraries และ Import System</a>
+          <a href="chapter_03.html#ch3-s4" class="nav-item nav-sec">การทำงานกับไฟล์ข้อมูล</a>
+          <a href="chapter_03.html#ch3-s5" class="nav-item nav-sec">Debugging และการจัดการข้อผิดพลาด</a>
+          <a href="chapter_03.html#ch3-s6" class="nav-item nav-sec">สรุปท้ายบทที่ 3</a>
+          <a href="chapter_03.html#ch3-s7" class="nav-item nav-sec">เอกสารอ้างอิงประจำบทที่ 3</a>
+          <a href="chapter_03.html#ch3-s8" class="nav-item nav-sec">แบบฝึกหัดท้ายบทที่ 3</a>
+        </div>
+      </div>
+      <div class="nav-chapter" id="nav-ch4">
+        <a href="chapter_04.html" class="nav-item nav-ch" data-ch="4" onclick="toggleSections(this)"><span class="nav-num">4</span> การเก็บข้อมูลและ Pandas<span class="nav-arrow">›</span></a>
+        <div class="nav-sections" id="sections-ch4" style="display:none">
+          <a href="chapter_04.html#ch4-s1" class="nav-item nav-sec">แหล่งข้อมูล</a>
+          <a href="chapter_04.html#ch4-s2" class="nav-item nav-sec">ประเภทข้อมูล</a>
+          <a href="chapter_04.html#ch4-s3" class="nav-item nav-sec">จริยธรรมข้อมูลและ PDPA</a>
+          <a href="chapter_04.html#ch4-s4" class="nav-item nav-sec">สรุปเปรียบเทียบ</a>
+          <a href="chapter_04.html#ch4-s5" class="nav-item nav-sec">Pandas: Series และ DataFrame</a>
+          <a href="chapter_04.html#ch4-s6" class="nav-item nav-sec">Pandas: การดำเนินการพื้นฐาน</a>
+          <a href="chapter_04.html#ch4-s7" class="nav-item nav-sec">สรุปท้ายบทที่ 4</a>
+          <a href="chapter_04.html#ch4-s8" class="nav-item nav-sec">เอกสารอ้างอิงประจำบทที่ 4</a>
+          <a href="chapter_04.html#ch4-s9" class="nav-item nav-sec">แบบฝึกหัดท้ายบทที่ 4</a>
+        </div>
+      </div>
+      <div class="nav-chapter" id="nav-ch5">
+        <a href="chapter_05.html" class="nav-item nav-ch" data-ch="5" onclick="toggleSections(this)"><span class="nav-num">5</span> การทำความสะอาดและแปลงข้อมูล<span class="nav-arrow">›</span></a>
+        <div class="nav-sections" id="sections-ch5" style="display:none">
+          <a href="chapter_05.html#ch5-s1" class="nav-item nav-sec">ปัญหาคุณภาพข้อมูล</a>
+          <a href="chapter_05.html#ch5-s2" class="nav-item nav-sec">เทคนิค Data Cleaning</a>
+          <a href="chapter_05.html#ch5-s3" class="nav-item nav-sec">Merge Join และ GroupBy</a>
+          <a href="chapter_05.html#ch5-s4" class="nav-item nav-sec">Feature Engineering</a>
+          <a href="chapter_05.html#ch5-s5" class="nav-item nav-sec">สรุปท้ายบทที่ 5</a>
+          <a href="chapter_05.html#ch5-s6" class="nav-item nav-sec">เอกสารอ้างอิงประจำบทที่ 5</a>
+          <a href="chapter_05.html#ch5-s7" class="nav-item nav-sec">แบบฝึกหัดท้ายบทที่ 5</a>
+        </div>
+      </div>
+      <div class="nav-chapter" id="nav-ch6">
+        <a href="chapter_06.html" class="nav-item nav-ch" data-ch="6" onclick="toggleSections(this)"><span class="nav-num">6</span> สถิติเชิงพรรณนา EDA และ Data Visual<span class="nav-arrow">›</span></a>
+        <div class="nav-sections" id="sections-ch6" style="display:none">
+          <a href="chapter_06.html#ch6-s1" class="nav-item nav-sec">สถิติเชิงพรรณนา</a>
+          <a href="chapter_06.html#ch6-s2" class="nav-item nav-sec">การแจกแจงและ Outlier Detection</a>
+          <a href="chapter_06.html#ch6-s3" class="nav-item nav-sec">Correlation และ Causation</a>
+          <a href="chapter_06.html#ch6-s4" class="nav-item nav-sec">EDA Framework</a>
+          <a href="chapter_06.html#ch6-s5" class="nav-item nav-sec">Data Visualization</a>
+          <a href="chapter_06.html#ch6-s6" class="nav-item nav-sec">สถิติอนุมาน: การทดสอบสมมติฐาน</a>
+          <a href="chapter_06.html#ch6-s7" class="nav-item nav-sec">สรุปท้ายบทที่ 6</a>
+          <a href="chapter_06.html#ch6-s8" class="nav-item nav-sec">เอกสารอ้างอิงประจำบทที่ 6</a>
+          <a href="chapter_06.html#ch6-s9" class="nav-item nav-sec">แบบฝึกหัดท้ายบทที่ 6</a>
+        </div>
+      </div>
+      <div class="nav-chapter" id="nav-ch7">
+        <a href="chapter_07.html" class="nav-item nav-ch" data-ch="7" onclick="toggleSections(this)"><span class="nav-num">7</span> แนะนำ Machine Learning<span class="nav-arrow">›</span></a>
+        <div class="nav-sections" id="sections-ch7" style="display:none">
+          <a href="chapter_07.html#ch7-s1" class="nav-item nav-sec">Machine Learning คืออะไร?</a>
+          <a href="chapter_07.html#ch7-s2" class="nav-item nav-sec">ประเภท Machine Learning</a>
+          <a href="chapter_07.html#ch7-s3" class="nav-item nav-sec">ML Workflow</a>
+          <a href="chapter_07.html#ch7-s4" class="nav-item nav-sec">Bias-Variance Tradeoff</a>
+          <a href="chapter_07.html#ch7-s5" class="nav-item nav-sec">scikit-learn API</a>
+          <a href="chapter_07.html#ch7-s6" class="nav-item nav-sec">LLM ในกระบวนการ Data Science</a>
+          <a href="chapter_07.html#ch7-s7" class="nav-item nav-sec">สรุปท้ายบทที่ 7</a>
+          <a href="chapter_07.html#ch7-s8" class="nav-item nav-sec">เอกสารอ้างอิงประจำบทที่ 7</a>
+          <a href="chapter_07.html#ch7-s9" class="nav-item nav-sec">แบบฝึกหัดท้ายบทที่ 7</a>
+        </div>
+      </div>
+      <div class="nav-chapter" id="nav-ch8">
+        <a href="chapter_08.html" class="nav-item nav-ch" data-ch="8" onclick="toggleSections(this)"><span class="nav-num">8</span> Regression — การทำนายค่าต่อเนื่อง<span class="nav-arrow">›</span></a>
+        <div class="nav-sections" id="sections-ch8" style="display:none">
+          <a href="chapter_08.html#ch8-s1" class="nav-item nav-sec">ปัญหา Regression</a>
+          <a href="chapter_08.html#ch8-s2" class="nav-item nav-sec">Simple Linear Regression</a>
+          <a href="chapter_08.html#ch8-s3" class="nav-item nav-sec">Multiple Linear Regression</a>
+          <a href="chapter_08.html#ch8-s4" class="nav-item nav-sec">Evaluation Metrics</a>
+          <a href="chapter_08.html#ch8-s5" class="nav-item nav-sec">Regression Diagnostics</a>
+          <a href="chapter_08.html#ch8-s6" class="nav-item nav-sec">การปรับปรุง Model</a>
+          <a href="chapter_08.html#ch8-s7" class="nav-item nav-sec">Polynomial Regression: การจัดการความสัมพ</a>
+          <a href="chapter_08.html#ch8-s8" class="nav-item nav-sec">สรุปท้ายบทที่ 8</a>
+          <a href="chapter_08.html#ch8-s9" class="nav-item nav-sec">เอกสารอ้างอิงประจำบทที่ 8</a>
+          <a href="chapter_08.html#ch8-s10" class="nav-item nav-sec">แบบฝึกหัดท้ายบทที่ 8</a>
+        </div>
+      </div>
+      <div class="nav-chapter" id="nav-ch9">
+        <a href="chapter_09.html" class="nav-item nav-ch" data-ch="9" onclick="toggleSections(this)"><span class="nav-num">9</span> Classification — การจำแนกประเภท<span class="nav-arrow">›</span></a>
+        <div class="nav-sections" id="sections-ch9" style="display:none">
+          <a href="chapter_09.html#ch9-s1" class="nav-item nav-sec">ปัญหา Classification</a>
+          <a href="chapter_09.html#ch9-s2" class="nav-item nav-sec">Decision Tree</a>
+          <a href="chapter_09.html#ch9-s3" class="nav-item nav-sec">k-Nearest Neighbors</a>
+          <a href="chapter_09.html#ch9-s4" class="nav-item nav-sec">Classification Metrics</a>
+          <a href="chapter_09.html#ch9-s5" class="nav-item nav-sec">การเปรียบเทียบและเลือก Model</a>
+          <a href="chapter_09.html#ch9-s6" class="nav-item nav-sec">Logistic Regression</a>
+          <a href="chapter_09.html#ch9-s7" class="nav-item nav-sec">สรุปท้ายบทที่ 9</a>
+          <a href="chapter_09.html#ch9-s8" class="nav-item nav-sec">เอกสารอ้างอิงประจำบทที่ 9</a>
+          <a href="chapter_09.html#ch9-s9" class="nav-item nav-sec">แบบฝึกหัดท้ายบทที่ 9</a>
+        </div>
+      </div>
+      <div class="nav-chapter" id="nav-ch10">
+        <a href="chapter_10.html" class="nav-item nav-ch" data-ch="10" onclick="toggleSections(this)"><span class="nav-num">10</span> Ensemble Methods<span class="nav-arrow">›</span></a>
+        <div class="nav-sections" id="sections-ch10" style="display:none">
+          <a href="chapter_10.html#ch10-s1" class="nav-item nav-sec">แนวคิด Ensemble</a>
+          <a href="chapter_10.html#ch10-s2" class="nav-item nav-sec">Random Forest</a>
+          <a href="chapter_10.html#ch10-s3" class="nav-item nav-sec">เปรียบเทียบ Single Tree vs Forest</a>
+          <a href="chapter_10.html#ch10-s4" class="nav-item nav-sec">Gradient Boosting ในทางปฏิบัติ</a>
+          <a href="chapter_10.html#ch10-s5" class="nav-item nav-sec">การตีความและนำเสนอผลลัพธ์ Ensemble Metho</a>
+          <a href="chapter_10.html#ch10-s6" class="nav-item nav-sec">สรุปท้ายบทที่ 10</a>
+          <a href="chapter_10.html#ch10-s7" class="nav-item nav-sec">เอกสารอ้างอิงประจำบทที่ 10</a>
+          <a href="chapter_10.html#ch10-s8" class="nav-item nav-sec">แบบฝึกหัดท้ายบทที่ 10</a>
+        </div>
+      </div>
+      <div class="nav-chapter" id="nav-ch11">
+        <a href="chapter_11.html" class="nav-item nav-ch" data-ch="11" onclick="toggleSections(this)"><span class="nav-num">11</span> Clustering — การจัดกลุ่มข้อมูล<span class="nav-arrow">›</span></a>
+        <div class="nav-sections" id="sections-ch11" style="display:none">
+          <a href="chapter_11.html#ch11-s1" class="nav-item nav-sec">Unsupervised Learning</a>
+          <a href="chapter_11.html#ch11-s2" class="nav-item nav-sec">K-Means Algorithm</a>
+          <a href="chapter_11.html#ch11-s3" class="nav-item nav-sec">การเลือก K</a>
+          <a href="chapter_11.html#ch11-s4" class="nav-item nav-sec">Cluster Profiling</a>
+          <a href="chapter_11.html#ch11-s5" class="nav-item nav-sec">การทดสอบทางสถิติสำหรับ Clusters</a>
+          <a href="chapter_11.html#ch11-s6" class="nav-item nav-sec">Storytelling และ Domain Expert Collabora</a>
+          <a href="chapter_11.html#ch11-s7" class="nav-item nav-sec">สรุปท้ายบทที่ 11</a>
+          <a href="chapter_11.html#ch11-s8" class="nav-item nav-sec">เอกสารอ้างอิงประจำบทที่ 11</a>
+          <a href="chapter_11.html#ch11-s9" class="nav-item nav-sec">แบบฝึกหัดท้ายบทที่ 11</a>
+        </div>
+      </div>
+      <div class="nav-chapter" id="nav-ch12">
+        <a href="chapter_12.html" class="nav-item nav-ch" data-ch="12" onclick="toggleSections(this)"><span class="nav-num">12</span> Model Validation และ Selection<span class="nav-arrow">›</span></a>
+        <div class="nav-sections" id="sections-ch12" style="display:none">
+          <a href="chapter_12.html#ch12-s1" class="nav-item nav-sec">Cross-Validation</a>
+          <a href="chapter_12.html#ch12-s2" class="nav-item nav-sec">Hyperparameter Tuning</a>
+          <a href="chapter_12.html#ch12-s3" class="nav-item nav-sec">Model Selection และ Pipeline</a>
+          <a href="chapter_12.html#ch12-s4" class="nav-item nav-sec">Learning Curves: การวินิจฉัยปัญหาของโมเด</a>
+          <a href="chapter_12.html#ch12-s5" class="nav-item nav-sec">สรุปท้ายบทที่ 12</a>
+          <a href="chapter_12.html#ch12-s6" class="nav-item nav-sec">เอกสารอ้างอิงประจำบทที่ 12</a>
+          <a href="chapter_12.html#ch12-s7" class="nav-item nav-sec">แบบฝึกหัดท้ายบทที่ 12</a>
+        </div>
+      </div>
+      <div class="nav-chapter" id="nav-ch13">
+        <a href="chapter_13.html" class="nav-item nav-ch" data-ch="13" onclick="toggleSections(this)"><span class="nav-num">13</span> Data Storytelling และการเขียนรายงาน<span class="nav-arrow">›</span></a>
+        <div class="nav-sections" id="sections-ch13" style="display:none">
+          <a href="chapter_13.html#ch13-s1" class="nav-item nav-sec">Model Deployment Basics</a>
+          <a href="chapter_13.html#ch13-s2" class="nav-item nav-sec">Data Storytelling</a>
+          <a href="chapter_13.html#ch13-s3" class="nav-item nav-sec">Misleading Visualizations</a>
+          <a href="chapter_13.html#ch13-s4" class="nav-item nav-sec">การเขียนรายงาน Data Science</a>
+          <a href="chapter_13.html#ch13-s5" class="nav-item nav-sec">สรุปท้ายบทที่ 13</a>
+          <a href="chapter_13.html#ch13-s6" class="nav-item nav-sec">เอกสารอ้างอิงประจำบทที่ 13</a>
+          <a href="chapter_13.html#ch13-s7" class="nav-item nav-sec">แบบฝึกหัดท้ายบทที่ 13</a>
+        </div>
+      </div>
+      <div class="nav-chapter" id="nav-ch14">
+        <a href="chapter_14.html" class="nav-item nav-ch" data-ch="14" onclick="toggleSections(this)"><span class="nav-num">14</span> โครงงาน Data Science: End-to-End Pr<span class="nav-arrow">›</span></a>
+        <div class="nav-sections" id="sections-ch14" style="display:none">
+          <a href="chapter_14.html#ch14-s1" class="nav-item nav-sec">DS Project Lifecycle</a>
+          <a href="chapter_14.html#ch14-s2" class="nav-item nav-sec">ตัวอย่าง Regression: ทำนายราคาบ้าน</a>
+          <a href="chapter_14.html#ch14-s3" class="nav-item nav-sec">ตัวอย่าง Classification: จำแนกลูกค้า Chu</a>
+          <a href="chapter_14.html#ch14-s4" class="nav-item nav-sec">ตัวอย่าง Clustering: Customer Segmentati</a>
+          <a href="chapter_14.html#ch14-s5" class="nav-item nav-sec">ตัวอย่าง EDA + Storytelling: ข้อมูลสาธาร</a>
+          <a href="chapter_14.html#ch14-s6" class="nav-item nav-sec">LLM-Assisted DS Workflow</a>
+          <a href="chapter_14.html#ch14-s7" class="nav-item nav-sec">เทคนิคการนำเสนอ</a>
+          <a href="chapter_14.html#ch14-s8" class="nav-item nav-sec">Data Science ในอนาคต</a>
+          <a href="chapter_14.html#ch14-s9" class="nav-item nav-sec">สรุปท้ายบทที่ 14</a>
+          <a href="chapter_14.html#ch14-s10" class="nav-item nav-sec">เอกสารอ้างอิงประจำบทที่ 14</a>
+          <a href="chapter_14.html#ch14-s11" class="nav-item nav-sec">แบบฝึกหัดท้ายบทที่ 14</a>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border2);margin-top:.5rem;padding-top:.5rem">
+        <a href="glossary.html" class="nav-item nav-ch"><span style="font-size:.9rem;width:22px;text-align:center">📖</span> อภิธานศัพท์</a>
+        <a href="term_index.html" class="nav-item nav-ch active"><span style="font-size:.9rem;width:22px;text-align:center">🔍</span> ดรรชนี</a>
+      </div>
+
+  </nav>
+</aside>
+
+<!-- Main Content -->
+<div class="main">
+<h1 id="ดรรชน-index">ดรรชนี (Index)</h1>
+<h2 id="a">A</h2>
+<ul>
+<li><strong>Accuracy</strong> — บทที่ 1, บทที่ 2, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12, บทที่ 13, บทที่ 14</li>
+<li><strong>Algorithm</strong> — บทที่ 1, บทที่ 2, บทที่ 7, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12, บทที่ 14</li>
+</ul>
+<h2 id="b">B</h2>
+<ul>
+<li><strong>Bagging</strong> — บทที่ 10</li>
+<li><strong>Bias</strong> — บทที่ 1, บทที่ 4, บทที่ 5, บทที่ 6, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12, บทที่ 13, บทที่ 14</li>
+<li><strong>Boosting</strong> — บทที่ 10, บทที่ 12</li>
+</ul>
+<h2 id="c">C</h2>
+<ul>
+<li><strong>CatBoost</strong> — บทที่ 10</li>
+<li><strong>Classification</strong> — บทที่ 1, บทที่ 2, บทที่ 3, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12, บทที่ 14</li>
+<li><strong>Clustering</strong> — บทที่ 1, บทที่ 2, บทที่ 3, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 11, บทที่ 14</li>
+<li><strong>Confusion Matrix</strong> — บทที่ 9, บทที่ 14</li>
+<li><strong>Correlation</strong> — บทที่ 1, บทที่ 4, บทที่ 6, บทที่ 8, บทที่ 10, บทที่ 11, บทที่ 13, บทที่ 14</li>
+<li><strong>CRISP-DM</strong> — บทที่ 2, บทที่ 14</li>
+<li><strong>Cross-Validation</strong> — บทที่ 7, บทที่ 8, บทที่ 10, บทที่ 12, บทที่ 13</li>
+</ul>
+<h2 id="d">D</h2>
+<ul>
+<li><strong>Data Leakage</strong> — บทที่ 7, บทที่ 10, บทที่ 12, บทที่ 14</li>
+<li><strong>DataFrame</strong> — บทที่ 1, บทที่ 2, บทที่ 3, บทที่ 4, บทที่ 5, บทที่ 6, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12, บทที่ 13, บทที่ 14</li>
+<li><strong>Decision Tree</strong> — บทที่ 2, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12, บทที่ 14</li>
+</ul>
+<h2 id="e">E</h2>
+<ul>
+<li><strong>EDA</strong> — บทที่ 1, บทที่ 2, บทที่ 4, บทที่ 5, บทที่ 6, บทที่ 7, บทที่ 8, บทที่ 10, บทที่ 13, บทที่ 14</li>
+<li><strong>Ensemble</strong> — บทที่ 1, บทที่ 2, บทที่ 7, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12, บทที่ 13, บทที่ 14</li>
+</ul>
+<h2 id="f">F</h2>
+<ul>
+<li><strong>F1-Score</strong> — บทที่ 1, บทที่ 2, บทที่ 8, บทที่ 9, บทที่ 11, บทที่ 12, บทที่ 13, บทที่ 14</li>
+<li><strong>Feature Engineering</strong> — บทที่ 1, บทที่ 2, บทที่ 5, บทที่ 7, บทที่ 9, บทที่ 13, บทที่ 14</li>
+<li><strong>Feature Importance</strong> — บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 13, บทที่ 14</li>
+</ul>
+<h2 id="g">G</h2>
+<ul>
+<li><strong>Gradient Boosting</strong> — บทที่ 10, บทที่ 12</li>
+<li><strong>Grid Search</strong> — บทที่ 10, บทที่ 12</li>
+</ul>
+<h2 id="h">H</h2>
+<ul>
+<li><strong>Hyperparameter</strong> — บทที่ 1, บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12, บทที่ 13, บทที่ 14</li>
+</ul>
+<h2 id="k">K</h2>
+<ul>
+<li><strong>K-Means</strong> — บทที่ 1, บทที่ 2, บทที่ 7, บทที่ 9, บทที่ 11, บทที่ 14</li>
+<li><strong>k-Nearest Neighbors</strong> — บทที่ 7, บทที่ 9, บทที่ 10, บทที่ 12, บทที่ 14</li>
+<li><strong>KNN</strong> — บทที่ 7, บทที่ 9, บทที่ 10, บทที่ 12, บทที่ 14</li>
+</ul>
+<h2 id="l">L</h2>
+<ul>
+<li><strong>Lasso</strong> — บทที่ 2, บทที่ 7, บทที่ 8, บทที่ 12, บทที่ 14</li>
+<li><strong>Learning Rate</strong> — บทที่ 10, บทที่ 12</li>
+<li><strong>LightGBM</strong> — บทที่ 10, บทที่ 12</li>
+<li><strong>Linear Regression</strong> — บทที่ 1, บทที่ 2, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 12, บทที่ 14</li>
+<li><strong>Logistic Regression</strong> — บทที่ 1, บทที่ 2, บทที่ 7, บทที่ 9, บทที่ 10, บทที่ 12, บทที่ 13, บทที่ 14</li>
+</ul>
+<h2 id="m">M</h2>
+<ul>
+<li><strong>Machine Learning</strong> — บทที่ 1, บทที่ 2, บทที่ 3, บทที่ 4, บทที่ 5, บทที่ 6, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12, บทที่ 13, บทที่ 14</li>
+<li><strong>MAE</strong> — บทที่ 2, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 13, บทที่ 14</li>
+<li><strong>MSE</strong> — บทที่ 2, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 11, บทที่ 12, บทที่ 13, บทที่ 14</li>
+<li><strong>Multiple Linear Regression</strong> — บทที่ 8, บทที่ 14</li>
+</ul>
+<h2 id="n">N</h2>
+<ul>
+<li><strong>Normalization</strong> — บทที่ 7, บทที่ 9, บทที่ 11</li>
+</ul>
+<h2 id="o">O</h2>
+<ul>
+<li><strong>Outlier</strong> — บทที่ 1, บทที่ 2, บทที่ 4, บทที่ 5, บทที่ 6, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12, บทที่ 13, บทที่ 14</li>
+<li><strong>Overfitting</strong> — บทที่ 2, บทที่ 6, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12, บทที่ 14</li>
+</ul>
+<h2 id="p">P</h2>
+<ul>
+<li><strong>PDPA</strong> — บทที่ 1, บทที่ 2, บทที่ 4, บทที่ 7, บทที่ 10, บทที่ 14</li>
+<li><strong>Pipeline</strong> — บทที่ 1, บทที่ 2, บทที่ 3, บทที่ 7, บทที่ 8, บทที่ 11, บทที่ 12, บทที่ 13, บทที่ 14</li>
+<li><strong>Polynomial</strong> — บทที่ 7, บทที่ 8</li>
+<li><strong>Precision</strong> — บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 12, บทที่ 13, บทที่ 14</li>
+<li><strong>Python</strong> — บทที่ 1, บทที่ 2, บทที่ 3, บทที่ 4, บทที่ 5, บทที่ 6, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12, บทที่ 13, บทที่ 14</li>
+</ul>
+<h2 id="r">R</h2>
+<ul>
+<li><strong>Random Forest</strong> — บทที่ 1, บทที่ 2, บทที่ 7, บทที่ 10, บทที่ 11, บทที่ 12, บทที่ 13, บทที่ 14</li>
+<li><strong>Recall</strong> — บทที่ 2, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 12, บทที่ 13, บทที่ 14</li>
+<li><strong>Regularization</strong> — บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 12, บทที่ 14</li>
+<li><strong>Residual</strong> — บทที่ 8, บทที่ 10, บทที่ 14</li>
+<li><strong>Ridge</strong> — บทที่ 2, บทที่ 7, บทที่ 8, บทที่ 12, บทที่ 14</li>
+<li><strong>R²</strong> — บทที่ 8</li>
+</ul>
+<h2 id="s">S</h2>
+<ul>
+<li><strong>Sigmoid</strong> — บทที่ 9</li>
+<li><strong>Silhouette</strong> — บทที่ 2, บทที่ 11, บทที่ 14</li>
+<li><strong>SMART</strong> — บทที่ 1, บทที่ 2, บทที่ 4, บทที่ 6, บทที่ 13, บทที่ 14</li>
+<li><strong>Standardization</strong> — บทที่ 5, บทที่ 7, บทที่ 9, บทที่ 11, บทที่ 14</li>
+<li><strong>Supervised Learning</strong> — บทที่ 1, บทที่ 2, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 11, บทที่ 14</li>
+</ul>
+<h2 id="u">U</h2>
+<ul>
+<li><strong>Underfitting</strong> — บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12</li>
+<li><strong>Unsupervised Learning</strong> — บทที่ 1, บทที่ 2, บทที่ 7, บทที่ 11, บทที่ 14</li>
+</ul>
+<h2 id="v">V</h2>
+<ul>
+<li><strong>Variance</strong> — บทที่ 3, บทที่ 6, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12</li>
+<li><strong>Visualization</strong> — บทที่ 1, บทที่ 2, บทที่ 3, บทที่ 4, บทที่ 5, บทที่ 6, บทที่ 7, บทที่ 8, บทที่ 9, บทที่ 10, บทที่ 11, บทที่ 12, บทที่ 13, บทที่ 14</li>
+</ul>
+<h2 id="x">X</h2>
+<ul>
+<li><strong>XGBoost</strong> — บทที่ 10, บทที่ 12, บทที่ 13, บทที่ 14</li>
+</ul>
+<p><em>รวม 59 รายการ</em></p>
+
+  <footer class="footer">
+    <p>CP352101 Data Science · วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น · อ.ธนพล ตั้งชูพงศ์</p>
+  </footer>
+</div>
+
+<button class="scroll-top" id="scrollTop">↑</button>
+
+<script>
+// Sidebar toggle
+const hamburger = document.getElementById('hamburger');
+const sidebar = document.getElementById('sidebar');
+hamburger.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+// Close sidebar on link click (mobile)
+sidebar.querySelectorAll('a.nav-item').forEach(a => {
+  a.addEventListener('click', () => {
+    if (window.innerWidth <= 768) sidebar.classList.remove('open');
+  });
+});
+
+// Toggle chapter sections
+function toggleSections(el) {
+  const chapter = el.closest('.nav-chapter');
+  if (chapter) {
+    chapter.classList.toggle('open');
+    const sec = chapter.querySelector('.nav-sections');
+    if (sec) sec.style.display = sec.style.display === 'none' ? '' : 'none';
+  }
+}
+
+// Theme toggle
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') !== 'light';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+  document.getElementById('themeLabel').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.getElementById('themeIcon').textContent = '☀️';
+    document.getElementById('themeLabel').textContent = 'Light Mode';
+  }
+})();
+
+// Scroll top
+const scrollBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  scrollBtn.classList.toggle('visible', window.scrollY > 400);
+});
+scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Active nav highlight on scroll
+const h2Anchors = document.querySelectorAll('h2[id], h3[id]');
+if (h2Anchors.length > 0) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.nav-sec.active').forEach(n => n.classList.remove('active'));
+        const link = document.querySelector(`a.nav-sec[href="#${entry.target.id}"]`);
+        if (link) {
+          link.classList.add('active');
+          link.scrollIntoView({ block: 'nearest' });
+        }
+      }
+    });
+  }, { rootMargin: '-5% 0px -85% 0px' });
+  h2Anchors.forEach(a => observer.observe(a));
+}
+</script>
+</body>
+</html>
